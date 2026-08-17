@@ -23,7 +23,9 @@ export default async (req) => {
   const key = process.env.EMAILOCTOPUS_API_KEY;
   if (!key) return json({ error: 'server not configured' }, 500);
 
-  const email = String(new URL(req.url).searchParams.get('email') || '')
+  const params = new URL(req.url).searchParams;
+  const debug = params.get('debug') === '1';
+  const email = String(params.get('email') || '')
     .trim()
     .toLowerCase();
   if (!EMAIL_RE.test(email) || email.length > 254) {
@@ -44,6 +46,19 @@ export default async (req) => {
   try {
     const res = await fetch(url);
     const data = await res.json();
+
+    // Temporary diagnostics — no secrets, safe to remove before merge.
+    if (debug) {
+      return json({
+        httpStatus: res.status,
+        ok: res.ok,
+        listId: LIST_ID,
+        memberId: memberId,
+        upstreamStatus: data && data.status,
+        upstreamErrorCode: data && data.error && data.error.code,
+        upstreamEmail: data && data.email_address,
+      });
+    }
 
     if (!res.ok) {
       // Not on the list yet (e.g. a race right after signup) — treat as pending.
