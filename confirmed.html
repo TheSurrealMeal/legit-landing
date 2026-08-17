@@ -174,6 +174,17 @@
     if (saved) email.value = saved;
   } catch (e) {}
 
+  // Tell the (possibly still-open) waitlist tab that this browser just
+  // confirmed, so its "pending" note can flip to "confirmed" live. Same-browser
+  // only; the landing page also polls the backend for cross-device confirms.
+  try { localStorage.setItem('legit_confirmed', String(Date.now())); } catch (e) {}
+  try {
+    if ('BroadcastChannel' in window) {
+      var _legitBc = new BroadcastChannel('legit');
+      _legitBc.postMessage('confirmed');
+    }
+  } catch (e) {}
+
   function say(msg, state) {
     note.textContent = msg;
     note.classList.remove('is-ok', 'is-err');
