@@ -818,7 +818,7 @@
       try { localStorage.setItem('legit_email', email); } catch (e) {}
 
       form.reset();
-      say('\u2713 check your email \u2014 click the link to confirm your spot', 'ok');
+      say('\u2713 check your email to confirm your spot \u2014 no email? check your Promotions and Spam tabs', 'ok');
       if (btn) btn.textContent = 'Check your email';
     } catch (err) {
       say('something broke on our end \u2014 try again in a moment', 'err');
