@@ -7,6 +7,7 @@
 
 import crypto from 'node:crypto';
 
+const API_BASE = 'https://emailoctopus.com/api/1.6';
 const LIST_ID = 'b5bde56e-82e0-11f1-ba13-b7ba0729686b';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -31,11 +32,17 @@ export default async (req) => {
 
   // EmailOctopus addresses a contact by the MD5 of the lowercased email.
   const memberId = crypto.createHash('md5').update(email).digest('hex');
+  const url =
+    API_BASE +
+    '/lists/' +
+    LIST_ID +
+    '/contacts/' +
+    memberId +
+    '?api_key=' +
+    encodeURIComponent(key);
 
   try {
-    const res = await fetch(
-      `https://emailoctopus.com/api/1.6/lists/${LIST_ID}/contacts/${memberId}?api_key=${encodeURIComponent(key)}`
-    );
+    const res = await fetch(url);
     const data = await res.json();
 
     if (!res.ok) {
