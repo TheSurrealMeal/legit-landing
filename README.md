@@ -10,6 +10,11 @@ Static site + one Netlify function that writes email signups to EmailOctopus.
 - `chrome-web-store-badge.png`: Google's official badge (large, bordered). Resize only; do not alter it.
 - `netlify/functions/waitlist.mjs`: creates a PENDING contact, tag `waitlist` (posts from `/api/waitlist`).
 
+## Visit stats
+- Umami (cloud.umami.is), no cookies. The website ID sits in the script tag in the head of each page.
+- It counts page views, install clicks by button ("Install click: hero" and so on) and "Email link requested".
+- The privacy page promises "No cookies". Keep it that way, or change that page first.
+
 ## Required environment variable (set in Netlify)
 - `EMAILOCTOPUS_API_KEY`: the EmailOctopus API key
 

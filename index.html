@@ -476,6 +476,8 @@ html:not(.is-phone) .phone-only{display:none}
 .foot-links a:hover{text-decoration:underline}
 footer{line-height:1.9}
   </style>
+  <!-- Visit stats: Umami. It sets no cookies. Only counts on the live site (data-domains). -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="79d40df0-4f56-4389-94ad-96f73b4a856c" data-domains="staylegit.co" data-exclude-hash="true"></script>
 </head>
 <body>
 
@@ -784,6 +786,7 @@ footer{line-height:1.9}
       form.reset();
       say('\u2713 Check your email. Open it on your computer and tap confirm to get the install link. Not there? Try Promotions or Spam.', 'ok');
       if (btn) btn.textContent = 'Check your email';
+      if (window.legitCount) window.legitCount('Email link requested');
     } catch (err) {
       say('Something broke on our end. Try again in a moment.', 'err');
       if (btn) { btn.disabled = false; btn.textContent = label; }
@@ -818,6 +821,21 @@ footer{line-height:1.9}
       });
     });
   });
+})();
+</script>
+<!-- ===================== visit stats: count install clicks, by button ===================== -->
+<script>
+// Uses umami.track() and not data-umami-event on the links, because some tracker versions
+// hold a link until their server answers. An install click must never wait on the stats.
+(function () {
+  window.legitCount = function (name) { try { if (window.umami) window.umami.track(name); } catch (e) {} };
+  function onClick(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var a = e.target.closest && e.target.closest('a[href*="chromewebstore.google.com"]');
+    if (a) window.legitCount('Install click: ' + (a.getAttribute('data-surface') || 'other'));
+  }
+  document.addEventListener('click', onClick);
+  document.addEventListener('auxclick', onClick);
 })();
 </script>
 </body>

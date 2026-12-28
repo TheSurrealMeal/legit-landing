@@ -56,6 +56,8 @@
     footer{border-top:1px solid var(--border);padding:28px 24px;text-align:center;color:var(--gray);font-size:13px;font-family:'Roboto Mono',monospace}
     footer a{color:var(--white);margin:0 8px}
   </style>
+  <!-- Visit stats: Umami. It sets no cookies. Only counts on the live site (data-domains). -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="79d40df0-4f56-4389-94ad-96f73b4a856c" data-domains="staylegit.co" data-exclude-hash="true"></script>
 </head>
 <body>
 <nav class="nav"><div class="nav-inner"><a href="/" class="wordmark">LEGIT</a><a href="/" class="nav-back">Back to site</a></div></nav>
@@ -74,5 +76,20 @@
   </ol>
 </main>
 <footer><a href="/privacy">Privacy</a><a href="mailto:hello@staylegit.co">Contact</a></footer>
+<!-- ===================== visit stats: count install clicks, by button ===================== -->
+<script>
+// Uses umami.track() and not data-umami-event on the links, because some tracker versions
+// hold a link until their server answers. An install click must never wait on the stats.
+(function () {
+  window.legitCount = function (name) { try { if (window.umami) window.umami.track(name); } catch (e) {} };
+  function onClick(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var a = e.target.closest && e.target.closest('a[href*="chromewebstore.google.com"]');
+    if (a) window.legitCount('Install click: ' + (a.getAttribute('data-surface') || 'other'));
+  }
+  document.addEventListener('click', onClick);
+  document.addEventListener('auxclick', onClick);
+})();
+</script>
 </body>
 </html>
