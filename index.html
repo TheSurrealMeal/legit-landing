@@ -781,8 +781,6 @@ footer{line-height:1.9}
 
       if (!res.ok) throw new Error('bad response');
 
-      try { localStorage.setItem('legit_email', email); } catch (e) {}
-
       form.reset();
       say('\u2713 Check your email. Open it on your computer and tap confirm to get the install link. Not there? Try Promotions or Spam.', 'ok');
       if (btn) btn.textContent = 'Check your email';
