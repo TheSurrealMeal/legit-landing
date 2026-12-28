@@ -1,14 +1,16 @@
 # Legit landing page
 
-Static site + two Netlify functions that write signups to EmailOctopus.
+Static site + one Netlify function that writes email signups to EmailOctopus.
 
 ## Structure
-- `index.html` — landing page + waitlist form (posts to /api/waitlist)
-- `confirmed.html` — post-confirmation beta page (posts to /api/beta)
-- `netlify/functions/waitlist.mjs` — creates PENDING contact, tag `waitlist`
-- `netlify/functions/beta.mjs` — updates contact with beta fields, tag `beta`
+- `index.html`: landing page. Every install button links to the Chrome Web Store with a `utm_medium` naming its spot. On phones the buttons point to the email form instead.
+- `confirmed.html`: where people land after confirming their email. Install button and first steps.
+- `privacy.html`: privacy policy, served at `/privacy`. The text is copied from `web/privacy.html` in `legit-ai-detector`; change it there first, then here.
+- `favicon.svg`, `og.png`: tab icon and link preview image.
+- `chrome-web-store-badge.png`: Google's official badge (large, bordered). Resize only; do not alter it.
+- `netlify/functions/waitlist.mjs`: creates a PENDING contact, tag `waitlist` (posts from `/api/waitlist`).
 
 ## Required environment variable (set in Netlify)
-- `EMAILOCTOPUS_API_KEY` — the EmailOctopus API key
+- `EMAILOCTOPUS_API_KEY`: the EmailOctopus API key
 
-Without that variable set, the forms return a 500.
+Without that variable set, the email form returns a 500.

@@ -4,12 +4,23 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>LEGIT: AI Detector for YouTube</title>
-  <meta name="description" content="Independent, channel-level AI detection for YouTube. Viewers deserve to know." />
-  <link rel="icon" href="favicon.svg" />
+  <meta name="description" content="Free Chrome extension that checks the script, voice and visuals of YouTube videos and channels, and shows how strongly they point to AI." />
+  <link rel="canonical" href="https://staylegit.co/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Legit" />
+  <meta property="og:url" content="https://staylegit.co/" />
+  <meta property="og:title" content="Viewers deserve to know. | Legit: AI Detector for YouTube" />
+  <meta property="og:description" content="Free Chrome extension that checks the script, voice and visuals of YouTube videos and channels, and shows how strongly they point to AI." />
+  <meta property="og:image" content="https://staylegit.co/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Viewers deserve to know. Legit, the free AI detector for YouTube." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/tabler-icons.min.css" rel="stylesheet" />
+  <script>if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('is-phone')</script>
   <style>
 /* LEGIT — v2 landing page styles */
     :root{
@@ -175,8 +186,8 @@
     .indie-card{padding:32px;border-radius:12px;border:1px solid var(--border);position:relative}
     .indie-card.yt{background:var(--surface)}
     .indie-card.us{background:linear-gradient(180deg,#1a0505 0%,var(--surface) 100%);border-color:var(--red)}
-    .indie-card h4{font-size:14px;letter-spacing:0.08em;text-transform:uppercase;font-weight:500;color:var(--gray);margin:0 0 20px}
-    .indie-card.us h4{color:var(--red)}
+    .indie-card .indie-h{font-size:14px;letter-spacing:0.08em;text-transform:uppercase;font-weight:500;color:var(--gray);margin:0 0 20px}
+    .indie-card.us .indie-h{color:var(--red)}
     .indie-card ul{margin:0;padding:0;list-style:none}
     .indie-card li{font-size:15px;color:var(--white);padding:8px 0;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
     .indie-card li:first-child{border-top:0}
@@ -384,6 +395,86 @@
 .phase-status.soon{color:var(--gray);border:1px solid var(--border);background:rgba(255,255,255,0.03)}
 @media(max-width:640px){.phase{grid-template-columns:1fr;gap:10px;padding:22px}}
 
+  
+/* ===== launch update, Dec 2026 ===== */
+html{scroll-padding-top:84px}
+.btn{white-space:nowrap}
+.btn:focus-visible,.faq summary:focus-visible,a:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.btn-lg{padding:16px 28px;font-size:16px}
+.cta-note{font-size:14px;color:var(--gray);margin:0}
+.muted-link{color:var(--white);text-decoration:underline;text-decoration-color:var(--gray);text-underline-offset:3px}
+/* demo: the real panel, docked beside the video */
+.ext-vp{min-height:0;padding:20px}
+.ext-yt{position:absolute;inset:20px 20px auto 20px}
+.ext-player{width:72%}
+.lgp{position:relative;margin:56px 0 4px auto;width:min(372px,100%);background:#181818;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.6)}
+.lgp input{position:absolute;opacity:0;pointer-events:none}
+.lgp-tabs{display:flex;align-items:center;border-bottom:1px solid var(--border);padding:0 6px 0 16px;height:46px}
+.lgp-brand{font-weight:700;font-size:16px;margin-right:auto}
+.lgp-beta{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--gray);background:rgba(255,255,255,.1);border-radius:4px;padding:3px 5px;margin-left:6px;vertical-align:2px}
+.lgp-tab{font-size:14px;font-weight:500;color:var(--gray);padding:0 10px;height:46px;line-height:44px;border-bottom:2px solid transparent;cursor:pointer}
+.lgp-tab:hover{color:#fff}
+#lg-v:checked~.lgp-tabs label[for=lg-v],#lg-c:checked~.lgp-tabs label[for=lg-c]{color:#fff;border-bottom-color:#fff}
+#lg-v:focus-visible~.lgp-tabs label[for=lg-v],#lg-c:focus-visible~.lgp-tabs label[for=lg-c]{outline:2px solid #fff;outline-offset:-4px}
+.lgp-body{display:none;padding:18px 16px 16px}
+#lg-v:checked~.lgp-v,#lg-c:checked~.lgp-c{display:block}
+.lgp-hero{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.lgp-score{font-size:46px;font-weight:700;line-height:.9;letter-spacing:-.025em}
+.lgp-den{font-size:14px;font-weight:500;color:var(--gray);margin-left:5px}
+.lgp-read{font-size:14px;line-height:20px;border-left:1px solid var(--border);padding-left:16px}
+.lgp-read small{display:block;font-size:12px;color:var(--gray);line-height:18px}
+.lgp-row{margin-bottom:14px}
+.lgp-top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px}
+.lgp-top b{font-weight:500}
+.lgp-axis{display:grid;grid-template-columns:62px 1fr 62px;gap:8px;align-items:center;font-size:12px;color:var(--gray);line-height:10px}
+.lgp-axis span:last-child{text-align:right}
+.lgp-track{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,#22a94f,#f0b429 50%,#cf2318)}
+.lgp-track i{position:absolute;top:50%;width:6px;height:16px;border-radius:3px;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #181818;transition:left .9s cubic-bezier(.22,1,.36,1)}
+.lgp-chan{display:flex;align-items:center;gap:10px;border-top:1px solid var(--border);padding-top:14px;margin-top:4px;font-size:14px;font-weight:500}
+.lgp-chan .ext-av{width:34px;height:34px;font-size:12px;flex-shrink:0}
+.lgp-chan small{display:block;font-size:12px;font-weight:400;color:var(--gray)}
+.lgp-chip{margin-left:auto;font-size:12px;background:rgba(207,35,24,.28);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.lgp .ext-fb{border-top:1px solid var(--border);padding-top:14px;justify-content:space-between;font-weight:500}
+.lgp .ext-fb-thanks{border-top:1px solid var(--border);padding-top:14px;color:var(--gray);justify-content:flex-start;text-align:left}
+@media (prefers-reduced-motion:reduce){.lgp-track i{transition:none}}
+/* how it works */
+.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 32px}
+.steps li{border-top:2px solid var(--border);padding-top:16px;font-size:15px;color:var(--gray);line-height:1.55}
+.steps strong{display:block;color:var(--white);font-size:17px;margin-bottom:4px}
+@media (max-width:720px){.steps{grid-template-columns:1fr}}
+.tribes{margin-top:44px}
+.scale{margin-top:36px;max-width:720px}
+.scale .r2-cap{font-size:15px}
+.mixed-note p,.r2-cap{font-size:15px}
+@media (max-width:640px){.mixed-note{flex-direction:column;gap:12px}}
+.tier .btn{margin-top:24px;width:100%}
+.indie-card li{align-items:flex-start}
+.indie-card li::before{margin-top:9px}
+/* faq */
+.faq{max-width:760px;margin-top:36px;border-top:1px solid var(--border)}
+.faq details{border-bottom:1px solid var(--border)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-size:18px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gray);font-size:24px;line-height:1;font-weight:400}
+.faq details[open] summary::after{content:"\2212"}
+.faq p{margin:0 0 20px;color:var(--gray);font-size:16px;line-height:1.6;max-width:66ch}
+.close .cta-note{margin-top:14px}
+.hero-ctas{align-items:center;gap:16px}
+.cws{display:inline-block;line-height:0;transition:transform .15s}
+.cws img{height:auto}
+.cws:hover{transform:translateY(-2px)}
+.is-phone .cws{display:none}
+@media (prefers-reduced-motion:reduce){.cws{transition:none}.cws:hover{transform:none}}
+.maillink{margin:52px auto 0;max-width:520px;border-top:1px solid var(--border);padding-top:32px}
+.maillink h3{margin:0 0 6px;font-size:18px}
+.maillink>p:first-of-type{margin:0 0 18px;color:var(--gray);font-size:15px}
+.is-phone .desk-only{display:none}
+html:not(.is-phone) .phone-only{display:none}
+.is-phone .maillink{border-top:0;margin-top:0;padding-top:8px}
+.foot-links{margin-bottom:14px;font-size:13px}
+.foot-links a{color:var(--white);margin:0 10px}
+.foot-links a:hover{text-decoration:underline}
+footer{line-height:1.9}
   </style>
 </head>
 <body>
@@ -395,276 +486,119 @@
       <a href="#how">How it works</a>
       <a href="#independent">vs YouTube</a>
       <a href="#pricing">Pricing</a>
-      <a href="#roadmap">Roadmap</a>
-      <a href="#waitlist" class="btn btn-red">Get on the waitlist</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://chromewebstore.google.com/detail/eegdgkbaaccmdaodaojeaaiokoanakkm?utm_source=staylegit.co&amp;utm_medium=nav" class="btn btn-red js-install" data-surface="nav">Add to Chrome, it's free</a>
     </div>
   </div>
 </nav>
 
 
-<!-- ===================== HERO + browser / extension-popup mockup ===================== -->
+<!-- ===================== HERO + demo of the real panel ===================== -->
 <section class="hero" id="top">
   <div class="wrap">
     <div class="hero-copy">
-    <span class="eyebrow">Independent AI detection for YouTube</span>
-    <h1>Viewers deserve <span class="accent">to know.</span></h1>
-    <p class="lede">YouTube is filling up with AI-made videos and content-farm channels. Legit reads a whole channel, right in your browser, and answers two questions: <strong>is the content AI-made</strong>, and <strong>is it run like a content farm?</strong></p>
-    <div class="hero-ctas">
-      <a href="#waitlist" class="btn btn-red">Get on the waitlist</a>
-      <a href="#how" class="btn btn-ghost">How it works ↓</a>
-    </div>
-    <p class="strapline">Channel-level · Multi-signal · Independent.</p>
+      <span class="eyebrow">Independent AI detection for YouTube</span>
+      <h1>Viewers deserve <span class="accent">to know.</span></h1>
+      <p class="lede">Legit checks the script, the voice and the visuals across a whole channel, and shows you how strongly they point to AI.</p>
+      <div class="hero-ctas">
+        <a href="https://chromewebstore.google.com/detail/eegdgkbaaccmdaodaojeaaiokoanakkm?utm_source=staylegit.co&amp;utm_medium=hero" class="cws" data-surface="hero"><img src="/chrome-web-store-badge.png" width="232" height="70" alt="Add Legit to Chrome, free. Available in the Chrome Web Store" /></a>
+        <a href="#get-link" class="btn btn-red btn-lg phone-only">Send me the link</a>
+        <a href="#how" class="btn btn-ghost btn-lg">How it works</a>
+      </div>
+      <p class="cta-note desk-only">It's free. No account, no sign-in.</p>
+      <p class="cta-note phone-only">Legit runs in Chrome on a computer. We'll send you the link.</p>
     </div>
 
     <div class="ext">
       <div class="ext-br">
-        <div class="ext-tb">
-          <i class="ti ti-chevron-left ext-nav" aria-hidden="true"></i>
-          <i class="ti ti-chevron-right ext-nav" aria-hidden="true"></i>
-          <div class="ext-url"><i class="ti ti-lock" aria-hidden="true"></i>youtube.com/watch?v=dQw4w9…</div>
-          <div class="ext-icons">
-            <i class="ti ti-puzzle ext-pz" aria-hidden="true"></i>
-            <div class="ext-legL" title="Legit">L</div>
-          </div>
-        </div>
+        <div class="ext-tb" aria-hidden="true"><div class="ext-url">youtube.com/watch</div><div class="ext-icons"><div class="ext-legL">L</div></div></div>
         <div class="ext-vp">
-          <div class="ext-yt">
-            <div class="ext-player"><i class="ti ti-player-play" aria-hidden="true"></i></div>
-            <div class="ext-ln" style="width:70%"></div>
-            <div class="ext-ln" style="width:44%;height:10px"></div>
-            <div class="ext-chrow"><div class="ext-chav"></div><div><div class="ext-ln" style="width:130px;margin:0"></div><div class="ext-ln" style="width:84px;height:9px;margin-top:6px"></div></div></div>
-            <div class="ext-ln" style="width:88%;margin-top:22px"></div>
-            <div class="ext-ln" style="width:82%"></div>
-            <div class="ext-ln" style="width:58%"></div>
-          </div>
-          <div class="ext-pop">
-            <div class="ext-caret"></div>
-            <div class="ext-head">
-              <div><span class="wm">LEGIT</span><span class="ext-live">live</span></div>
-              <i class="ti ti-settings ext-gear" aria-hidden="true"></i>
+          <div class="ext-yt" aria-hidden="true"><div class="ext-player"></div><div class="ext-ln" style="width:64%"></div><div class="ext-ln" style="width:40%;height:10px"></div></div>
+          <div class="lgp">
+            <input type="radio" name="lg-tab" id="lg-v" checked />
+            <input type="radio" name="lg-tab" id="lg-c" />
+            <div class="lgp-tabs"><span class="lgp-brand">Legit<span class="lgp-beta">BETA</span></span><label class="lgp-tab" for="lg-v">Video</label><label class="lgp-tab" for="lg-c">Channel</label></div>
+            <div class="lgp-body lgp-v">
+              <div class="lgp-hero"><div><span class="lgp-score">91</span><span class="lgp-den">/100</span></div><div class="lgp-read">Transcript, audio and visual lean AI.</div></div>
+              <div class="lgp-row"><div class="lgp-top"><span>Transcript</span><b>AI-consistent</b></div><div class="lgp-axis"><span>Written</span><div class="lgp-track"><i style="left:91%"></i></div><span>Generated</span></div></div>
+              <div class="lgp-row"><div class="lgp-top"><span>Audio</span><b>AI-consistent</b></div><div class="lgp-axis"><span>Recorded</span><div class="lgp-track"><i style="left:86%"></i></div><span>Synthetic</span></div></div>
+              <div class="lgp-row"><div class="lgp-top"><span>Visual</span><b>Leans AI</b></div><div class="lgp-axis"><span>Filmed</span><div class="lgp-track"><i style="left:68%"></i></div><span>Generated</span></div></div>
+              <div class="ext-fb"><span>Did we get this right?</span><span class="ext-fb-btns"><button type="button" class="up" aria-label="Yes, correct"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3"/></svg></button><button type="button" class="down" aria-label="No, wrong"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3"/></svg></button></span></div><div class="ext-fb-thanks">Thanks! Your feedback helps us protect human creators.</div>
             </div>
-            <div class="ext-chn">
-              <div class="ext-av">HF</div>
-              <div><div class="nm">HistoryFacts Central</div><div class="sb">3.2M subs · 847 videos</div></div>
-            </div>
-            <input class="ext-tabr" type="radio" name="ext-tab" id="ext-tab-ch" checked />
-            <input class="ext-tabr" type="radio" name="ext-tab" id="ext-tab-vid" />
-            <div class="ext-tabbar">
-              <label for="ext-tab-ch" class="ext-tab">Channel<span class="ext-tabsc ai">82</span></label>
-              <label for="ext-tab-vid" class="ext-tab">This video<span class="ext-tabsc ai">80</span></label>
-            </div>
-            <div class="ext-panel ext-panel-ch">
-              <div class="ext-scope">Channel view · measured across recent uploads</div>
-              <div class="ext-read2">
-                <input class="ext-collr" type="checkbox" id="col-ch-made" checked />
-                <div class="ext-read-q au-q">How it's made</div>
-                <div class="au-verdict ai"><span class="au-score">82</span><span class="au-word">Likely AI-generated</span><span class="info below" tabindex="0">i<span class="tip">How strongly the signals point to AI, <b>not</b> how much of the content is AI. It summarizes the per-signal bars below, weighted by how strongly each one leans (not a straight average). Each bar runs <b style="color:var(--green)">Human</b> → <b style="color:var(--amber)">Mixed Signals</b> → <b style="color:var(--red)">AI</b>.</span></span><label class="ext-xpand" for="col-ch-made" role="button" tabindex="0" aria-label="Toggle signal breakdown"><span class="xpt-show">Signals</span><span class="xpt-hide">Hide</span><i aria-hidden="true"></i></label></div>
-                <div class="ext-collbody">
-                <div class="ext-mini"><span class="mn">Text</span><div class="mtrack"><span class="mmark ai" style="left:90%"></span></div><span class="mlab ai"><b class="msc">90</b>| AI</span></div>
-                <div class="ext-mini"><span class="mn">Visual</span><div class="mtrack"><span class="mmark human" style="left:19%"></span></div><span class="mlab human"><b class="msc">19</b>| Human</span></div>
-                <div class="ext-mini"><span class="mn">Audio</span><div class="mtrack"><span class="mmark ai" style="left:71%"></span></div><span class="mlab ai"><b class="msc">71</b>| AI</span></div>
-                </div>
-              </div>
-              <div class="ext-read2">
-                <input class="ext-collr" type="checkbox" id="col-ch-run" checked />
-                <div class="ext-read-h"><span class="ext-read-q">How it's run<span class="info tl" tabindex="0">i<span class="tip">Reads how the channel operates, its posting patterns and account setup, to judge whether it behaves like an AI Slop farm. A separate question from whether the content itself is AI.</span></span><label class="ext-xpand" for="col-ch-run" role="button" tabindex="0" aria-label="Toggle signal breakdown"><span class="xpt-show">Signals</span><span class="xpt-hide">Hide</span><i aria-hidden="true"></i></label></span><span class="ext-read-v human">Legit</span></div>
-                <div class="ext-collbody">
-                <div class="ext-mini"><span class="mn">Behavioral</span><div class="mtrack"><span class="mmark human" style="left:16%"></span></div><span class="mlab human">Legit</span></div>
-                <div class="ext-mini"><span class="mn">Operational</span><div class="mtrack"><span class="mmark human" style="left:22%"></span></div><span class="mlab human">Legit</span></div>
-                </div>
-              </div>
-              <div class="ext-rep"><span>See the receipts</span><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
-              <div class="ext-fb" data-fb="chan">
-                <span>Did we get this right?</span>
-                <span class="ext-fb-btns">
-                  <button type="button" class="up" aria-label="Yes, correct"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3"/></svg></button>
-                  <button type="button" class="down" aria-label="No, wrong"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3"/></svg></button>
-                </span>
-              </div>
-              <div class="ext-fb-thanks"><i class="ti ti-check" aria-hidden="true"></i><span>Thanks! Your feedback helps us protect human creators.</span></div>
-            </div>
-            <div class="ext-panel ext-panel-vid">
-              <div class="ext-vidtitle"><i class="ti ti-player-play" aria-hidden="true"></i><span>Top 10 secrets of Ancient Rome…</span></div>
-              <div class="ext-scope">This upload on its own · dotted = channel avg</div>
-              <div class="ext-read2">
-                <input class="ext-collr" type="checkbox" id="col-vid-made" checked />
-                <div class="ext-read-q au-q">What you're watching</div>
-                <div class="au-verdict ai"><span class="au-score">80</span><span class="au-word">Likely AI-generated</span><span class="info below" tabindex="0">i<span class="tip">How strongly the signals point to AI for this upload, <b>not</b> the % that's AI. It summarizes the per-signal bars below, weighted by how strongly each one leans (not a straight average). Each bar runs <b style="color:var(--green)">Human</b> → <b style="color:var(--amber)">Mixed Signals</b> → <b style="color:var(--red)">AI</b>; the dotted mark is the channel average.</span></span><label class="ext-xpand" for="col-vid-made" role="button" tabindex="0" aria-label="Toggle signal breakdown"><span class="xpt-show">Signals</span><span class="xpt-hide">Hide</span><i aria-hidden="true"></i></label><span class="au-avg">channel avg 82</span></div>
-                <div class="ext-collbody">
-                <div class="ext-mini"><span class="mn">Text</span><div class="mtrack"><span class="mmark avg" style="left:90%"></span><span class="mmark ai" style="left:96%"></span></div><span class="mlab ai"><b class="msc">96</b>| AI</span></div>
-                <div class="ext-mini"><span class="mn">Visual</span><div class="mtrack"><span class="mmark avg" style="left:19%"></span><span class="mmark human" style="left:26%"></span></div><span class="mlab human"><b class="msc">26</b>| Human</span></div>
-                <div class="ext-mini analyzing"><span class="mn">Audio</span><div class="mtrack striped"></div><span class="mlab u">Analyzing…</span><span class="info tr" tabindex="0">i<span class="tip">Keep the video playing for at least 60 seconds so we capture enough audio to finish scoring this.</span></span></div>
-                </div>
-              </div>
-              <div class="ext-vidnote"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Behavioral and operational are channel-level. Switch to <b>Channel</b> for how it's run.</span></div>
-              <div class="ext-rep"><span>See the receipts</span><i class="ti ti-arrow-right" aria-hidden="true"></i></div>
-              <div class="ext-fb" data-fb="vid">
-                <span>Did we get this right?</span>
-                <span class="ext-fb-btns">
-                  <button type="button" class="up" aria-label="Yes, correct"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3"/></svg></button>
-                  <button type="button" class="down" aria-label="No, wrong"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3"/></svg></button>
-                </span>
-              </div>
-              <div class="ext-fb-thanks"><i class="ti ti-check" aria-hidden="true"></i><span>Thanks! Your feedback helps us protect human creators.</span></div>
+            <div class="lgp-body lgp-c">
+              <div class="lgp-hero"><div><span class="lgp-score">88</span><span class="lgp-den">/100</span></div><div class="lgp-read">AI-consistent<small>Driven by this channel's scripts</small></div></div>
+              <div class="lgp-row"><div class="lgp-top"><span>Transcripts</span><b>AI-consistent</b></div><div class="lgp-axis"><span>Written</span><div class="lgp-track"><i style="left:88%"></i></div><span>Generated</span></div></div>
+              <div class="lgp-row"><div class="lgp-top"><span>Audio</span><b>AI-consistent</b></div><div class="lgp-axis"><span>Recorded</span><div class="lgp-track"><i style="left:84%"></i></div><span>Synthetic</span></div></div>
+              <div class="lgp-row"><div class="lgp-top"><span>Visual</span><b>AI-consistent</b></div><div class="lgp-axis"><span>Filmed</span><div class="lgp-track"><i style="left:82%"></i></div><span>Generated</span></div></div>
+              <div class="lgp-chan"><div class="ext-av">EC</div><div>Example Channel<small>3.2M subscribers</small></div><span class="lgp-chip">Fully Synthetic</span></div>
             </div>
           </div>
         </div>
-        <div class="ext-cap">stylized. not affiliated with YouTube.</div>
+        <div class="ext-cap">Example with a made-up channel. Not affiliated with YouTube.</div>
       </div>
     </div>
   </div>
 </section>
 
 
-<!-- ===================== WHY CHANNEL-LEVEL ===================== -->
+<!-- ===================== HOW IT WORKS ===================== -->
 <section class="pivot" id="how">
   <div class="wrap">
-    <div class="sec-eyebrow">Why channel-level</div>
-    <h2>One video can hide it. A whole channel can't.</h2>
-    <p class="sec-lede">A single clip might pass as human. Twenty uploads in, the pattern gives it away.</p>
-    <p class="sec-lede" style="margin-top:20px">Legit reads the whole channel: how it writes, how it sounds, how it looks, how it acts, how it's run. Then it judges every new upload against everything before it. A one-shot detector sees a single video in isolation. We see the fingerprint across all of them. Much harder to game.</p>
-    <p class="sec-lede" style="margin-top:20px">You still get a read on the video you're watching. It just arrives with the whole channel behind it, which is what makes it hard to fool.</p>
-  </div>
-</section>
-
-
-<!-- ===================== HOW IT WORKS — five signals, two questions ===================== -->
-<section id="how-signals">
-  <div class="wrap">
     <div class="sec-eyebrow">How it works</div>
-    <h2>Five signals. Two questions. One channel.</h2>
-    <p class="sec-lede">Over 70 identifiers roll up into five signals. Each one answers a question about the channel, and each question gets its own read, shown on its own so a clear answer never gets averaged away by the other.</p>
+    <h2>One video can hide it. A whole channel can't.</h2>
+    <p class="sec-lede">A single clip might pass as human. Twenty uploads in, the pattern gives it away. So Legit reads the video you're watching with its channel behind it, which makes it much harder to fool.</p>
 
-    <div class="tribe-group">
-      <div class="tribe-group-h"><span class="tgn">A</span> Is the content AI-made? <span class="tgq">&middot; the authorship read</span></div>
-      <div class="tribes three">
-        <div class="tribe">
-          <div class="tribe-num">01 / TEXT</div>
-          <div class="tribe-icon"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="10" x2="30" y2="10"/><line x1="6" y1="18" x2="24" y2="18"/><line x1="6" y1="26" x2="20" y2="26"/></svg></div>
-          <h3>What it writes</h3>
-          <p>Transcripts, titles and descriptions, read for patterns consistent with AI writing.</p>
-        </div>
-        <div class="tribe">
-          <div class="tribe-num">02 / AUDIO</div>
-          <div class="tribe-icon"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="9" y1="12" x2="9" y2="24"/><line x1="14" y1="8" x2="14" y2="28"/><line x1="19" y1="14" x2="19" y2="22"/><line x1="24" y1="10" x2="24" y2="26"/><line x1="29" y1="16" x2="29" y2="20"/></svg></div>
-          <h3>What it sounds like</h3>
-          <p>Cloned voices, synthetic narration, robotic TTS. Often fills in over time.</p>
-        </div>
-        <div class="tribe">
-          <div class="tribe-num">03 / VISUAL</div>
-          <div class="tribe-icon"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="26" height="20" rx="2"/><circle cx="13" cy="16" r="2"/><path d="M5 24l7-7 7 6 5-4 7 7"/></svg></div>
-          <h3>What it looks like</h3>
-          <p>Thumbnails and frames, checked for the fingerprints generative models leave behind.</p>
-        </div>
-      </div>
-      <div class="reads2" style="grid-template-columns:1fr;margin-top:24px">
-        <div class="r2">
-          <div class="r2-h"><span class="r2-q">What you see</span></div>
-          <div class="r2-bar"></div>
-          <div class="r2-ends"><span>Human</span><span>AI</span></div>
-          <div class="r2-cap">How strongly the signals point to AI, read from text, audio and visual. Not a measure of how much of the video is AI.</div>
-        </div>
-      </div>
+    <div class="tribes three">
+      <div class="tribe"><div class="tribe-icon" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="10" x2="30" y2="10"/><line x1="6" y1="18" x2="24" y2="18"/><line x1="6" y1="26" x2="20" y2="26"/></svg></div><h3>The script</h3><p>Transcripts, read for the patterns AI writing leaves behind.</p></div>
+      <div class="tribe"><div class="tribe-icon" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="12" x2="9" y2="24"/><line x1="14" y1="8" x2="14" y2="28"/><line x1="19" y1="14" x2="19" y2="22"/><line x1="24" y1="10" x2="24" y2="26"/><line x1="29" y1="16" x2="29" y2="20"/></svg></div><h3>The voice</h3><p>Short clips of the audio, checked for cloned and synthetic narration.</p></div>
+      <div class="tribe"><div class="tribe-icon" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="26" height="20" rx="2"/><circle cx="13" cy="16" r="2"/><path d="M5 24l7-7 7 6 5-4 7 7"/></svg></div><h3>The visuals</h3><p>Thumbnails and video frames, checked for signs of generated imagery.</p></div>
     </div>
 
-    <div class="tribe-group">
-      <div class="tribe-group-h"><span class="tgn">B</span> Is it run like a content farm? <span class="tgq">&middot; the operations read</span></div>
-      <div class="tribes two">
-        <div class="tribe">
-          <div class="tribe-num">04 / BEHAVIORAL</div>
-          <div class="tribe-icon"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="13"/><path d="M18 10v8l5 3"/></svg></div>
-          <h3>How it acts</h3>
-          <p>Upload cadence, comment patterns, community signals.</p>
-        </div>
-        <div class="tribe">
-          <div class="tribe-num">05 / OPERATIONAL</div>
-          <div class="tribe-icon"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4l-14 14a2 2 0 000 3l10 10a2 2 0 003 0l14-14V4z"/><circle cx="24" cy="12" r="2"/></svg></div>
-          <h3>How it's set up</h3>
-          <p>Channel age, verification, history and public metadata.</p>
-        </div>
-      </div>
-      <div class="reads2" style="grid-template-columns:1fr;margin-top:24px">
-        <div class="r2">
-          <div class="r2-h"><span class="r2-q">What you see</span></div>
-          <div class="r2-bar"></div>
-          <div class="r2-ends"><span>Legit</span><span>Farm-like</span></div>
-          <div class="r2-cap">Whether the channel operates like a legit account or a content farm. Read from channel age, upload volume, community and history.</div>
-        </div>
-      </div>
-    </div>
-
-    <p class="sec-lede" style="margin-top:44px;max-width:680px">Two reads, kept separate. We don't boil a channel down to a single score, so a clear answer on one question never gets hidden by the other.</p>
-
-    <div class="slop-line">
-      <span class="slop-chip"><i class="ti ti-alert-triangle" aria-hidden="true"></i> AI Slop</span>
-      <p>When both reads land at the same end, AI-made content on a farm-like channel, that combination is what we call <strong>AI Slop</strong>. It's the two reads agreeing, not a separate score.</p>
+    <div class="scale">
+      <div class="r2-bar"></div>
+      <div class="r2-ends"><span>0 / Human</span><span>AI / 100</span></div>
+      <p class="r2-cap">The score is how strongly the evidence points to AI. It isn't how much of the video is AI. It follows whichever signal reads most AI-made, and you can see all three.</p>
     </div>
 
     <div class="mixed-note">
-      <div class="mixed-chip">Mixed Signals</div>
-      <p>Some signals come back clear. When one is unclear, we say <strong>Mixed Signals</strong>. When one is missing, we say that too. We never fill a gap with a guess, or read an unknown as human.</p>
+      <div class="mixed-chip">No guessing</div>
+      <p>When a signal is unclear, we say <strong>Mixed signals</strong>. When there isn't enough evidence, you get <strong>no score at all</strong>. We never fill a gap with a guess.</p>
     </div>
 
-    <div class="tribes-footer">Independent &middot; Transparent</div>
+    <ol class="steps">
+      <li><strong>1. Add it to Chrome</strong>It's free, and there's no account to make.</li>
+      <li><strong>2. Open a YouTube video</strong>The Legit panel sits beside it, above the recommendations.</li>
+      <li><strong>3. Turn on deep analysis</strong>Voice and frame checks are off until you say yes. Turn them on for the full read.</li>
+    </ol>
   </div>
 </section>
 
 
-<!-- ===================== COMMUNITY - you keep us honest ===================== -->
-<section id="community" class="pivot">
-  <div class="wrap">
-    <div class="sec-eyebrow">Community</div>
-    <h2>No tool gets it right every time. Ours included.</h2>
-    <p class="sec-lede">We've spent close to a year studying YouTube, AI and detection to build this, and we're proud of it. But no tool gets it right every time. Ours included. Anyone who claims they do is a liar.</p>
-    <p class="sec-lede" style="margin-top:20px">So we don't pretend otherwise. And unlike YouTube, we don't decide which channels and creators should live or die based on imperfect tools. Legit shows the evidence behind every call, and says "Mixed Signals" when it isn't sure instead of guessing. Think we got one wrong? Tell us. Your flags make the next read sharper.</p>
-
-    <div class="slop-line" style="border-color:var(--border);background:var(--black);margin-top:36px">
-      <span class="mixed-chip" style="white-space:nowrap">You keep us honest</span>
-      <div>
-      <p style="margin:0">We do the detection ourselves, then let you keep us honest. We're starting with a simple thumbs up or down on each score, right in the extension, so you can flag a call you think we badly missed. Over time that grows into a fuller community reporting system that sharpens our accuracy, and eventually lets you filter out the kinds of AI content you don't want to see.</p>
-      <div style="display:flex;justify-content:center;margin-top:20px">
-        <span style="display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:700;color:var(--white)">Did we get this right?
-          <span style="display:inline-flex;gap:6px">
-            <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--border);border-radius:7px;color:var(--gray)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3"/></svg></span>
-            <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--border);border-radius:7px;color:var(--gray)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3"/></svg></span>
-          </span>
-        </span>
-      </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ===================== INDEPENDENCE - YouTube labels vs Legit ===================== -->
+<!-- ===================== INDEPENDENCE ===================== -->
 <section id="independent">
   <div class="wrap">
-    <div class="sec-eyebrow">Why not just trust YouTube's labels?</div>
-    <h2>YouTube only flags what it can watermark, and has every reason not to look harder.</h2>
-    <p class="sec-lede">YouTube does auto-label some AI now, but mostly when it can see a watermark or provenance tag from its own tools, Veo, or its partners, or spot obvious photorealistic AI. Use a different generator, strip the watermark, let AI write the script, or simply run a low-effort farm, and there's nothing to label.</p>
-    <p class="sec-lede" style="margin-top:20px">And there's a conflict of interest baked in: YouTube is owned by Google, the same company building the AI tools creators use, like Veo and Gemini. It earns ad revenue when AI content runs, won't let you filter AI out of your algo, and sets the labeling threshold inside a black box no one can audit. The safe move for its business is to under-report AI, which is exactly why an independent read matters.</p>
-    <p class="sec-lede" style="margin-top:20px">Legit doesn't wait for a watermark. We read what's public across a whole channel, and we answer the second question too: is this run like a content farm? YouTube's label is a data point, not the answer.</p>
+    <div class="sec-eyebrow">Doesn't YouTube label AI already?</div>
+    <h2>YouTube labels AI that looks real. That's the easy part.</h2>
+    <p class="sec-lede">Its automatic labels look for photorealistic AI. An AI-written script read by an AI voice over stock footage can go right past them. Legit was built for that gap.</p>
     <div class="indie">
       <div class="indie-card yt">
-        <h4>YouTube's own label</h4>
+        <h3 class="indie-h">YouTube's label</h3>
         <ul>
-          <li>Fires mainly on watermarked or tagged assets</li>
-          <li>Focused on photorealistic AI video</li>
-          <li>Per-video: watermarks can be stripped</li>
-          <li>Says nothing about farm-like channels</li>
-          <li>Owned by Google, maker of Veo and Gemini</li>
-          <li>Profits whether AI runs or gets demonetized</li>
+          <li>Automatic detection targets photorealistic AI</li>
+          <li>Leans on creators to disclose the rest</li>
+          <li>Labels one video at a time</li>
+          <li>Yes or no, with no breakdown</li>
+          <li>From Google, which also makes AI video tools</li>
         </ul>
       </div>
       <div class="indie-card us">
-        <h4>Legit</h4>
+        <h3 class="indie-h">Legit</h3>
         <ul>
-          <li>Independent: reads what's public</li>
-          <li>70+ identifiers feed into five distinct signals across the whole channel</li>
-          <li>Every read shows its receipts</li>
-          <li>Answers the farm question too</li>
-          <li>No ad business and no AI models to push</li>
-          <li>No financial stake in the verdict</li>
+          <li>Checks script, voice and visuals</li>
+          <li>Doesn't wait for creators to disclose</li>
+          <li>Reads each video against its channel</li>
+          <li>Shows you which signals drove the score</li>
+          <li>No ad business and no AI models to sell</li>
         </ul>
       </div>
     </div>
@@ -672,57 +606,58 @@
 </section>
 
 
-<!-- ===================== MID-PAGE CTA ===================== -->
-<section id="cta-mid" style="text-align:center">
+<!-- ===================== COMMUNITY ===================== -->
+<section id="community" class="pivot">
   <div class="wrap">
-    <h2 style="margin-bottom:24px">See it on the next video you watch.</h2>
-    <a href="#waitlist" class="btn btn-red">Get on the waitlist</a>
+    <div class="sec-eyebrow">You keep us honest</div>
+    <h2>No tool gets it right every time. Ours included.</h2>
+    <p class="sec-lede">Anyone who claims they do is a liar. Legit is in beta, and it gives you an estimate, not a verdict, and shows you what's behind it. Think we got one wrong? Hit thumbs down in the panel and tell us why. We read every report, and they help make the next read sharper.</p>
   </div>
 </section>
 
 
 <!-- ===================== PRICING ===================== -->
-<section id="pricing" class="pivot">
+<section id="pricing">
   <div class="wrap">
     <div class="sec-eyebrow">Pricing</div>
     <h2>Free for viewers. Pro if you're going deep.</h2>
     <div class="pricing-grid">
       <div class="tier">
-        <div class="tier-name"><h3>Free</h3><span class="tier-tag">Always</span></div>
+        <div class="tier-name"><h3>Free</h3><span class="tier-tag">Available now</span></div>
         <ul>
-          <li>Every video, read against its channel</li>
-          <li>All five signals, every channel we've seen</li>
-          <li>Enough for normal humans watching normal amounts of YouTube</li>
+          <li>Free daily scans</li>
+          <li>Script, voice and visual signals</li>
+          <li>Video and channel scores</li>
         </ul>
+        <a href="https://chromewebstore.google.com/detail/eegdgkbaaccmdaodaojeaaiokoanakkm?utm_source=staylegit.co&amp;utm_medium=pricing" class="btn btn-red js-install" data-surface="pricing">Add to Chrome, it's free</a>
       </div>
       <div class="tier pro">
         <div class="tier-name"><h3>Pro</h3><span class="tier-tag">Coming soon</span></div>
         <ul>
           <li>Everything in Free</li>
-          <li>Way more scans</li>
-          <li>Deeper looks at the ones that flag</li>
+          <li>Alerts when a channel you follow starts using AI</li>
+          <li>Check every channel you're subscribed to</li>
         </ul>
       </div>
     </div>
-    <div class="b2b" id="teams">Building a newsroom, an ad platform, or an EdTech tool? <a href="mailto:hello@staylegit.co">Talk to us →</a></div>
+    <div class="b2b" id="teams">Building a newsroom, an ad platform or an EdTech tool? <a href="mailto:hello@staylegit.co">Talk to us</a></div>
   </div>
 </section>
 
 
-<!-- ===================== ROADMAP / PHASES ===================== -->
-<section id="roadmap">
+<!-- ===================== ROADMAP ===================== -->
+<section id="roadmap" class="pivot">
   <div class="wrap">
     <div class="sec-eyebrow">Where this is going</div>
     <h2>Know now. Filter next.</h2>
-    <p class="sec-lede">Identifying AI is step one. The bigger goal is putting you back in control of what actually reaches your feed.</p>
     <div class="roadmap">
       <div class="phase now">
         <div class="phase-badge"><span class="phase-num">Phase 1</span><span class="phase-big">01</span></div>
         <div class="phase-body">
           <h3>Identify</h3>
           <p class="phase-line">Viewers deserve <b>to know.</b></p>
-          <p>The part we're building now. Legit reads any channel across five signals and two questions, right in your browser, and shows you the receipts behind every call.</p>
-          <span class="phase-status now">Live at launch</span>
+          <p>See how strongly a video or channel points to AI, and why, while you watch.</p>
+          <span class="phase-status now">Live now</span>
         </div>
       </div>
       <div class="phase next">
@@ -730,8 +665,8 @@
         <div class="phase-body">
           <h3>Filter</h3>
           <p class="phase-line">Viewers deserve <b>to choose.</b></p>
-          <p>Once it's identified, you decide what to do with it. Hide, blur, or down-rank AI Slop across your feed, on your terms. Set it once and stop scrolling past channels you never wanted in the first place.</p>
-          <span class="phase-status soon">Coming soon</span>
+          <p>Hide, blur or down-rank AI slop across your feed, on your terms.</p>
+          <span class="phase-status soon">What we're building next</span>
         </div>
       </div>
     </div>
@@ -739,29 +674,60 @@
 </section>
 
 
-<!-- ===================== CLOSING — waitlist ===================== -->
-<section class="close" id="waitlist">
+<!-- ===================== FAQ ===================== -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-eyebrow">FAQ</div>
+    <h2>Fair questions.</h2>
+    <div class="faq">
+      <details open><summary>Can Legit get it wrong?</summary><p>Yes. Legit gives an estimate, not a verdict. One known case: audio that has been heavily processed, such as studio podcast post-production or AI voice-enhancement tools, can sometimes score as AI-generated even when a real person is speaking. If a score looks wrong, press thumbs down in the Legit panel.</p></details>
+      <details><summary>What does it collect?</summary><p>No name, no email, no account. Legit identifies your install with a random ID and sends us the YouTube videos you have scored, along with watch time. Voice and frame checks are off until you turn them on. We never sell your data. The <a class="muted-link" href="/privacy">privacy page</a> covers all of it.</p></details>
+      <details><summary>Why doesn't a video have a score?</summary><p>Legit skips music, live streams and anything published before December 2022. The script check only works on videos in English. Sometimes there also isn't enough evidence yet, and we'd rather show nothing than guess.</p></details>
+      <details><summary>Does it work on my phone?</summary><p>Not yet. Legit is a Chrome extension for computers. <a class="muted-link" href="#get-link">Send yourself the link</a> and install it when you're back at your desk.</p></details>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== CLOSING ===================== -->
+<section class="close pivot" id="install">
   <div class="wrap">
     <h2>Viewers deserve to know.<br/><span style="color:var(--red)">Now they can.</span></h2>
-    <form id="waitlist-form" class="waitlist-form" novalidate>
-      <!-- honeypot: bots fill this, humans never see it -->
-      <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
-      <input type="email" name="email" placeholder="your@email.com" required aria-label="Email" />
-      <button type="submit" class="btn btn-red">Get on the waitlist</button>
-    </form>
-    <p class="form-note" id="form-note">no spam · you'll hear from us when we launch</p>
+    <div class="desk-only">
+      <a href="https://chromewebstore.google.com/detail/eegdgkbaaccmdaodaojeaaiokoanakkm?utm_source=staylegit.co&amp;utm_medium=closing" class="cws" data-surface="closing"><img src="/chrome-web-store-badge.png" width="264" height="80" alt="Add Legit to Chrome, free. Available in the Chrome Web Store" /></a>
+      <p class="cta-note">It's free. Add it, then open any YouTube video.</p>
+    </div>
+    <div class="maillink" id="get-link">
+      <h3>On your phone?</h3>
+      <p>Legit runs in Chrome on a computer. We'll email you a way back.</p>
+      <form id="waitlist-form" class="waitlist-form" novalidate>
+        <!-- honeypot: bots fill this, humans never see it -->
+        <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+        <input type="email" name="email" placeholder="your@email.com" autocomplete="email" required aria-label="Email" />
+        <button type="submit" class="btn btn-red">Send me the link</button>
+      </form>
+      <p class="form-note" id="form-note" role="status">You'll also get the occasional Legit update. Unsubscribe anytime.</p>
+    </div>
   </div>
 </section>
 
 <footer>
-  free <span class="dot">·</span> independent <span class="dot">·</span> launching soon <span class="dot">·</span> built by two brothers who got tired of AI slop
-  <div style="margin-top:14px">
-    <a href="mailto:hello@staylegit.co" style="color:var(--gray)">hello@staylegit.co</a>
-    <span class="dot">·</span> &copy; 2026 Legit
-  </div>
+  <div class="foot-links"><a href="https://chromewebstore.google.com/detail/eegdgkbaaccmdaodaojeaaiokoanakkm?utm_source=staylegit.co&amp;utm_medium=footer" class="js-install" data-surface="footer" data-keep>Get the extension</a><a href="/privacy">Privacy</a><a href="mailto:hello@staylegit.co">Contact</a></div>
+  free <span class="dot">·</span> independent <span class="dot">·</span> built by two brothers who got tired of AI slop
+  <div>&copy; 2026 Legit. Not affiliated with YouTube or Google.</div>
 </footer>
 
 
+<!-- ===================== phones can't install extensions: point them at the email form ===================== -->
+<script>
+(function () {
+  if (!document.documentElement.classList.contains('is-phone')) return;
+  document.querySelectorAll('.js-install').forEach(function (a) {
+    a.setAttribute('href', '#get-link');
+    if (!a.hasAttribute('data-keep')) a.textContent = 'Send me the link';
+  });
+})();
+</script>
 <!-- ===================== waitlist form → EmailOctopus (via function) ===================== -->
 <script>
 (function () {
@@ -789,18 +755,18 @@
     var email = form.elements.email.value.trim();
 
     if (!EMAIL_RE.test(email)) {
-      say('that email doesn\u2019t look right \u2014 check it and try again', 'err');
+      say('That email doesn\u2019t look right. Check it and try again.', 'err');
       return;
     }
 
     // Honeypot: bots fill this, humans never see it. Fake success, send nothing.
     if (form.elements.company.value) {
-      say('\u2713 check your email to confirm', 'ok');
+      say('\u2713 Check your email.', 'ok');
       form.reset();
       return;
     }
 
-    if (btn) { btn.disabled = true; btn.textContent = 'Adding\u2026'; }
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending\u2026'; }
     say(DEFAULT_NOTE);
 
     try {
@@ -818,62 +784,29 @@
       try { localStorage.setItem('legit_email', email); } catch (e) {}
 
       form.reset();
-      say('\u2713 check your email to confirm your spot \u2014 no email? check your Promotions and Spam tabs', 'ok');
+      say('\u2713 Check your email. Open it on your computer and tap confirm to get the install link. Not there? Try Promotions or Spam.', 'ok');
       if (btn) btn.textContent = 'Check your email';
     } catch (err) {
-      say('something broke on our end \u2014 try again in a moment', 'err');
+      say('Something broke on our end. Try again in a moment.', 'err');
       if (btn) { btn.disabled = false; btn.textContent = label; }
     }
   });
 })();
 </script>
-<!-- ===================== demo card: animate signal markers on scroll-in ===================== -->
+<!-- ===================== demo: sweep the markers in once ===================== -->
 <script>
 (function () {
-  var pop = document.querySelector('.ext-pop');
-  if (!pop) return;
-
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var marks = pop.querySelectorAll('.mmark');
-  if (!marks.length) return;
-
-  // Record each marker's target position, then park them at 0 (skip the dotted
-  // "channel average" markers — those are reference lines, not scores).
-  var targets = [];
-  marks.forEach(function (m, i) {
-    var isAvg = m.classList.contains('avg');
-    targets[i] = { el: m, left: m.style.left || '0%', avg: isAvg };
-    if (!reduce && !isAvg) m.style.left = '0%';
-  });
-
-  if (reduce) return; // leave everything at its final position
-
-  var played = false;
-  function play() {
-    if (played) return;
-    played = true;
-    // Wait for the hero to settle so the sweep is a visible beat, not a blur
-    // lost in the page's initial paint.
-    setTimeout(function () {
-      pop.classList.add('animate-signals');
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          targets.forEach(function (t) { if (!t.avg) t.el.style.left = t.left; });
-        });
-      });
-    }, 1600);
-  }
-
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { play(); io.disconnect(); }
-      });
-    }, { threshold: 0.35 });
-    io.observe(pop);
-  } else {
-    play(); // no observer support: just show them
-  }
+  var pop = document.querySelector('.lgp');
+  if (!pop || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var marks = [].slice.call(pop.querySelectorAll('.lgp-v .lgp-track i')).map(function (m) { return [m, m.style.left]; });
+  marks.forEach(function (m) { m[0].style.left = '3%'; });
+  var io = new IntersectionObserver(function (es) {
+    if (!es.some(function (e) { return e.isIntersecting; })) return;
+    io.disconnect();
+    setTimeout(function () { marks.forEach(function (m) { m[0].style.left = m[1]; }); }, 500);
+  }, { threshold: 0.2 });
+  io.observe(pop);
 })();
 </script>
 <!-- ===================== demo card: "did we get this right" feedback ===================== -->
