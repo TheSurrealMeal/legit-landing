@@ -187,8 +187,7 @@ footer{line-height:1.9}.foot-links a{color:var(--white);margin:0 10px}
   <script defer src="https://cloud.umami.is/script.js" data-website-id="79d40df0-4f56-4389-94ad-96f73b4a856c" data-domains="staylegit.co" data-exclude-hash="true"></script>
 </head>
 <body class="privacy">
-<!-- Policy text is copied from web/privacy.html in legit-ai-detector. Change it there first, then here.
-     The exception is the "On this website" section, which is only about staylegit.co and lives only here. -->
+<!-- This is the only live copy of the policy. Change it here. -->
 <nav class="nav"><div class="nav-inner"><a href="/" class="wordmark">LEGIT</a><div class="nav-links"><a href="/" class="btn btn-red">Get Legit</a></div></div></nav>
 <!-- ===================== TITLE ===================== -->
 <section class="p-title">
@@ -196,7 +195,7 @@ footer{line-height:1.9}.foot-links a{color:var(--white);margin:0 10px}
     <div class="sec-eyebrow">Privacy</div>
     <h1>What we collect,<br />and what we don't.</h1>
     <p class="sec-lede">Legit's single purpose is to give YouTube viewers an independent AI-usage score for the video they're watching. This page explains every byte of data that leaves your browser, where it goes, and why.</p>
-    <p class="mono-note">Last updated · 28 December 2026 · Latest change: added what this website collects: your email if you use the form, and visit counts. When this policy changes in a way that matters, we'll summarize the change here.</p>
+    <p class="mono-note">Last updated · 28 December 2026 · Latest changes: flagged frames can be held for up to 24 hours for a full check, full checks are counted each month, requests are counted per connection using a scrambled IP address, and we say more about which frames we keep and what this website collects. When this policy changes in a way that matters, we'll summarize the change here.</p>
 
     <div class="pcard glance-card">
       <ul class="glance">
@@ -247,8 +246,8 @@ footer{line-height:1.9}.foot-links a{color:var(--white);margin:0 10px}
         <h3>Frame analysis</h3>
         <span class="tag-off">Off by default</span>
       </div>
-      <p>When you turn on frame analysis, the extension takes a few screenshots while the video plays and crops each one to the video itself (never the rest of the tab). It sends each cropped JPEG with the video ID and the moment in the video it was taken.</p>
-      <p class="p-small">Frames are scored by our own image model, which we run on Google Cloud. If a frame scores as almost certainly AI-generated while the video's voice sounds human, that frame is also sent to Anthropic's Claude for a second look. That second look can only lower a score, never raise it.</p>
+      <p>When you turn on frame analysis, the extension takes up to 30 screenshots per video while it plays and crops each one to the video itself (never the rest of the tab). It sends each cropped JPEG with the video ID and the moment in the video it was taken.</p>
+      <p class="p-small">Frames are scored by our own image model, which we run on Google Cloud. If some frames score as almost certainly AI-generated but the voice and script don't, we hold up to five of them for up to 24 hours. They are sent to Anthropic's Claude if someone runs a full check, or one is sent automatically if we recently confirmed a real presenter on that channel. If the voice sounds human, those frames don't count toward the score until they're checked. The result can lower or raise it.</p>
     </div>
 
     <div class="pcard optin-card">
@@ -256,13 +255,13 @@ footer{line-height:1.9}.foot-links a{color:var(--white);margin:0 10px}
         <h3>Audio analysis</h3>
         <span class="tag-off">Off by default</span>
       </div>
-      <p>When you turn on audio analysis, the extension records four short clips of the video's sound, 4 seconds each, from the first few minutes of the video. It sends each clip (16 kHz mono WAV) with the video ID.</p>
-      <p class="p-small">Clips are scored by our own synthetic-voice model, which we run on Google Cloud. Audio clips are not kept: only the numeric score is stored.</p>
+      <p>When you turn on audio analysis, the extension records up to four short clips of the video's sound, 4 seconds each: three near the start and one around the middle. It sends each clip (16 kHz mono WAV) with the video ID.</p>
+      <p class="p-small">Clips are scored by our own synthetic-voice model, which we run on Google Cloud. Audio clips are not kept: only the result is stored.</p>
     </div>
 
     <h3 class="keep-h">What we keep</h3>
-    <p class="p-body">On our servers we store your anonymous install ID, the IDs of the videos you've had scored, watch-time counters, a daily count of how many videos you've had scored (so we can apply the free daily limit), per-video scores, and any feedback you send. To score channels we also store public information about the videos themselves, including their public transcripts. Your feedback is also copied into our internal workspace in Notion, where we read it.</p>
-    <p class="p-body"><strong>A small sample of frames is kept.</strong> To test and improve our models, we keep a sample of the frames that frame analysis sends: frames from about 1 in 50 videos, frames where our different signals disagree, and frames that got the second look described above. A kept frame is stored with the video and channel it came from, <strong>not</strong> with your install ID, so it can't be traced back to you. We cap how many we keep and delete the oldest first. All other frames are scored and thrown away.</p>
+    <p class="p-body">On our servers we store your anonymous install ID, the IDs of the videos you've had scored, watch-time counters, a daily count of how many videos you've had scored (so we can apply the free daily limit), a monthly count of your full checks with the video IDs (deleted about 40 days after the last one), per-video scores, and any feedback you send. To score channels we also store public information about the videos themselves, including their public transcripts. Your feedback is also copied into our internal workspace in Notion, where we read it.</p>
+    <p class="p-body"><strong>A small sample of frames is kept.</strong> To test and improve our models, we keep a sample of the frames that frame analysis sends: frames from about 1 in 50 videos, frames where our different signals disagree, and frames that got the full check described above. A kept frame is stored with the video and channel it came from, <strong>not</strong> with your install ID. We keep only the newest 2,000 full-check frames. We keep the other samples for as long as we need them to test and improve our models. All other frames are scored and thrown away, after any 24-hour hold.</p>
   </div>
 </section>
 
@@ -271,19 +270,19 @@ footer{line-height:1.9}.foot-links a{color:var(--white);margin:0 10px}
 <section>
   <div class="wrap">
     <h2>Who else sees the data</h2>
-    <p class="sec-lede">These services receive only the data they need to do their job, and only over HTTPS. None of them receive your install ID.</p>
+    <p class="sec-lede">These services receive only the data they need to do their job, and only over HTTPS. Only Vercel, Neon and Upstash, which run our servers and storage, handle your install ID.</p>
     <div class="ptable">
       <div class="prow"><span class="pn">YouTube Data API v3</span><span class="pd">Receives video and channel IDs to look up public video metadata.</span></div>
       <div class="prow"><span class="pn">Supadata</span><span class="pd">Receives video and channel IDs and returns public transcripts and video lists.</span></div>
       <div class="prow"><span class="pn">Fast-DetectGPT (fastdetect.ai)</span><span class="pd">Receives public transcript text to compute an AI-text probability.</span></div>
       <div class="prow"><span class="pn">Google Cloud</span><span class="pd">Runs our own image and voice models. Receives thumbnails, and, if you turn those features on, cropped frames and audio clips.</span></div>
-      <div class="prow"><span class="pn">Anthropic (Claude)</span><span class="pd">Receives the occasional frame for the second look described above, only when frame analysis is on.</span></div>
+      <div class="prow"><span class="pn">Anthropic (Claude)</span><span class="pd">Receives the occasional frame for the full check described above, only when frame analysis is on.</span></div>
       <div class="prow"><span class="pn">Notion</span><span class="pd">Holds a copy of feedback you send (your thumbs answer, comment, the video ID and the score shown) so we can read it.</span></div>
       <div class="prow"><span class="pn">Vercel</span><span class="pd">Hosts the Legit backend.</span></div>
       <div class="prow"><span class="pn">Neon</span><span class="pd">Managed Postgres database for the data described above.</span></div>
-      <div class="prow"><span class="pn">Upstash</span><span class="pd">Redis cache for short-lived score lookups and the daily usage count.</span></div>
+      <div class="prow"><span class="pn">Upstash</span><span class="pd">Temporary storage for score lookups, daily usage counts, monthly full-check counts, the scrambled connection counts, and flagged frames for up to 24 hours.</span></div>
     </div>
-    <p class="p-small">Vercel and Google Cloud may briefly see the request's IP address at the network layer, for routing and abuse prevention. Legit does not record IP addresses.</p>
+    <p class="p-small">Legit does not store IP addresses. To stop abuse, we count requests per connection using a scrambled form of the address that changes every day and is deleted within two days. Our hosting providers, Vercel and Google Cloud, may briefly see the address for routing and abuse prevention.</p>
   </div>
 </section>
 
@@ -346,9 +345,9 @@ footer{line-height:1.9}.foot-links a{color:var(--white);margin:0 10px}
       <div class="drow"><span class="dn">Financial and payment information</span><span class="dtag">Not collected</span><span class="pd">—</span></div>
       <div class="drow"><span class="dn">Authentication information</span><span class="dtag">Not collected</span><span class="pd">—</span></div>
       <div class="drow"><span class="dn">Personal communications</span><span class="dtag">Not collected</span><span class="pd">—</span></div>
-      <div class="drow"><span class="dn">Location</span><span class="dtag">Not collected</span><span class="pd">—</span></div>
+      <div class="drow"><span class="dn">Location</span><span class="dtag on">Collected</span><span class="pd">IP address only, to limit abuse. Stored only in scrambled form, for up to two days.</span></div>
       <div class="drow"><span class="dn">Web history</span><span class="dtag">Not collected</span><span class="pd">—</span></div>
-      <div class="drow"><span class="dn">User activity</span><span class="dtag on">Collected</span><span class="pd">Limited to: which YouTube videos the anonymous install has had scored, watch-time counters, the daily usage count, thumbs feedback and optional comments, and the frame/audio analysis choices.</span></div>
+      <div class="drow"><span class="dn">User activity</span><span class="dtag on">Collected</span><span class="pd">Limited to: which YouTube videos the anonymous install has had scored, watch-time counters, the daily usage count, the monthly full-check count, thumbs feedback and optional comments, and the frame/audio analysis choices.</span></div>
       <div class="drow"><span class="dn">Website content</span><span class="dtag on">Collected</span><span class="pd">Limited to: the public YouTube video ID, title, channel, transcript, and thumbnail, and, only when you turn those features on, cropped video frames and short audio clips.</span></div>
     </div>
 
